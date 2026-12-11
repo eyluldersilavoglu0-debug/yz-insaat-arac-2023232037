@@ -1,0 +1,89 @@
+{
+  "modul": "sure",
+  "baslik": "Yapım Süresi Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sure_ay",
+  "birim": "ay",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 300.0,
+      "max": 3462.0,
+      "medyan": 1792.5
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2020.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "B"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Ankara"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 1.9559765458509508,
+    "rmse": 2.509863476453888,
+    "r2": 0.8708680539301588
+  },
+  "taban": {
+    "mae": 5.8099578124999995,
+    "rmse": 6.998094486737979,
+    "r2": -0.003906121480635294
+  },
+  "algoritma": "Ridge",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder(handle_unknown='ignore') + StandardScaler",
+    "hedef_donusumu": "yok",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "alpha": 10.0
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model yalnızca eğitim verisindeki alan, kat sayısı, inşaat yılı, zemin sınıfı ve şehir aralıklarıyla eğitilmiştir; bu aralıkların dışındaki çok büyük projeler, sıra dışı kat sayıları veya farklı şehir/zemin koşullarında süre tahmini yanılabilir.",
+    "Gerçek şantiye süresini etkileyen ruhsat gecikmeleri, tedarik aksaklıkları, hava koşulları, işçi/ekipman kapasitesi ve proje kapsam değişiklikleri bu tablodaki girdilerde yer almadığı için saha planlamasında tek başına belirleyici sayılmamalıdır."
+  ],
+  "veri_ozeti": "e752ab649eb1a728613465f83d50bc665423d1619fa8e2f49fcd2d33dfe4d29f",
+  "paket_no": 2023232037,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-11"
+}
