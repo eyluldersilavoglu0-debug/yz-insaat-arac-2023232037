@@ -1,0 +1,93 @@
+{
+  "modul": "maliyet",
+  "baslik": "İnşaat Maliyet Tahmini",
+  "gorev": "regresyon",
+  "hedef": "toplam_maliyet_TL",
+  "birim": "TL",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 300.0,
+      "max": 3494.0,
+      "medyan": 1817.5
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2019.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "B"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Bursa"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 12702172.34425612,
+    "rmse": 17392100.340147767,
+    "r2": 0.9372578698556792
+  },
+  "taban": {
+    "mae": 57276184.734375,
+    "rmse": 69767421.5185798,
+    "r2": -0.0096260315917307
+  },
+  "algoritma": "Gradient Boosting + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "hedef_donusumu": "log1p/expm1",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "n_estimators": 250,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.85,
+    "min_samples_leaf": 2
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model yalnızca eğitim verisindeki alan, kat sayısı, inşaat yılı, zemin sınıfı ve şehir aralıklarında öğrenir; uç değerlerde ve eğitimde görülmeyen sıra dışı kombinasyonlarda tahmin hatası artabilir.",
+    "Eğitim verisi simüle edilmiş yapay veridir; enflasyon, malzeme fiyat dalgalanmaları ve özel proje kalemleri gibi gerçek saha maliyet etkenlerini yansıtmadığından gerçek mühendislik kararlarında kullanılmamalıdır."
+  ],
+  "veri_ozeti": "856a553ccf1076e24d61edd174a3c90370092f49bb082e4c691d3f42f1a04ea5",
+  "paket_no": 2023232037,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-11"
+}
