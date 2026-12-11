@@ -1,0 +1,106 @@
+{
+  "modul": "beton",
+  "baslik": "Beton Dayanımı Tahmini",
+  "gorev": "regresyon",
+  "hedef": "dayanim_MPa",
+  "birim": "MPa",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "cimento_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 120.6,
+      "max": 538.0,
+      "medyan": 316.9
+    },
+    {
+      "ad": "curuf_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 299.6,
+      "medyan": 67.2
+    },
+    {
+      "ad": "kul_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 198.2,
+      "medyan": 29.35
+    },
+    {
+      "ad": "su_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 125.2,
+      "max": 225.0,
+      "medyan": 178.55
+    },
+    {
+      "ad": "superakiskan_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 19.97,
+      "medyan": 8.085
+    },
+    {
+      "ad": "iri_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 843.4,
+      "max": 1384.8,
+      "medyan": 1046.75
+    },
+    {
+      "ad": "ince_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 454.4,
+      "max": 856.2,
+      "medyan": 636.15
+    },
+    {
+      "ad": "yas_gun",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 3.0,
+      "max": 365.0,
+      "medyan": 28.0
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 3.7007227117288695,
+    "rmse": 4.729404045650842,
+    "r2": 0.9189371755945683
+  },
+  "taban": {
+    "mae": 13.74898046875,
+    "rmse": 16.62440033324041,
+    "r2": -0.0016151193494500227
+  },
+  "algoritma": "Gradient Boosting",
+  "parametreler": {
+    "on_isleme": "StandardScaler",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "n_estimators": 250,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.85,
+    "min_samples_leaf": 2
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model yalnızca eğitim verisindeki çimento, cüruf, uçucu kül, su, süperakışkanlaştırıcı, agrega ve numune yaşı aralıklarında genelleme yapar; bu aralıkların dışındaki karışımlarda veya alışılmadık kür yaşlarında tahmin sapması artabilir.",
+    "Eğitim verisi yapay (simüle) veridir; gerçek şantiye koşulları, kür sıcaklığı/nemi, agrega gradasyonu ve işçilik farklılıkları modelde yer almadığından gerçek mühendislik dayanım kararlarında kullanılmamalıdır."
+  ],
+  "veri_ozeti": "570bb560abb8ab1993643493e5291e9346614d052c0da8e82a6e94b12f2e3f7b",
+  "paket_no": 2023232037,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-11"
+}
