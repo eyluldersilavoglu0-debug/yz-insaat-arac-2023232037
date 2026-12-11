@@ -1,0 +1,104 @@
+{
+  "modul": "sehim",
+  "baslik": "Kiriş Sehim Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sehim_mm",
+  "birim": "mm",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "malzeme",
+      "tip": "kategori",
+      "secenekler": [
+        "Ahşap",
+        "Beton",
+        "Çelik"
+      ],
+      "varsayilan": "Beton"
+    },
+    {
+      "ad": "kesit_tipi",
+      "tip": "kategori",
+      "secenekler": [
+        "Dikdörtgen",
+        "HEA",
+        "IPE",
+        "T-Kesit"
+      ],
+      "varsayilan": "IPE"
+    },
+    {
+      "ad": "aciklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.1,
+      "max": 12.0,
+      "medyan": 7.3
+    },
+    {
+      "ad": "yayili_yuk_kNm",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 5.0,
+      "max": 79.9,
+      "medyan": 40.3
+    },
+    {
+      "ad": "noktasal_yuk_kN",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 149.5,
+      "medyan": 64.5
+    },
+    {
+      "ad": "kesit_genislik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.1,
+      "max": 0.4,
+      "medyan": 0.23
+    },
+    {
+      "ad": "kesit_yukseklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.8,
+      "medyan": 0.52
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 7.7641339845412976,
+    "rmse": 12.072146065534707,
+    "r2": 0.7766740035455981
+  },
+  "taban": {
+    "mae": 18.816001718749998,
+    "rmse": 25.559539021599658,
+    "r2": -0.0010974407962811572
+  },
+  "algoritma": "Gradient Boosting",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder(handle_unknown='ignore') + StandardScaler",
+    "hedef_donusumu": "yok",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "n_estimators": 200,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "subsample": 0.85,
+    "min_samples_leaf": 2
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model yalnızca eğitim verisindeki açıklık, kesit boyutları, malzeme sınıfları ve yük aralıkları ile eğitilmiştir; bu aralıkların dışındaki büyük açıklıklar, yüksek yükler veya farklı malzeme/kesit kombinasyonlarında sehim tahmini yanılabilir.",
+    "Gerçek kiriş davranışında mesnet koşulları, çatlak durumu, uzun dönem sünme ve malzeme kalite değişkenlikleri gibi etkiler bu tablodaki girdilerle tam temsil edilmeyebilir; yapısal güvenlik kontrolü için mekanik hesap ve standart esas alınmalıdır."
+  ],
+  "veri_ozeti": "609d631ddd9b55b205e434462694ae4885d58893b20a8d0ed441a1abb85f2943",
+  "paket_no": 2023232037,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-11"
+}
