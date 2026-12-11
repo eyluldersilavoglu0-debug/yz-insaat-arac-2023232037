@@ -1,0 +1,93 @@
+{
+  "modul": "zemin",
+  "baslik": "Sıvılaşma Riski Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "sivilasma",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "PGA_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.4,
+      "medyan": 0.4
+    },
+    {
+      "ad": "derinlik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.5,
+      "max": 15.0,
+      "medyan": 7.5
+    },
+    {
+      "ad": "gwt_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.0,
+      "max": 3.0,
+      "medyan": 2.0
+    },
+    {
+      "ad": "N1_60",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 3.3,
+      "max": 88.9,
+      "medyan": 30.6
+    },
+    {
+      "ad": "ince_dane_yuzde",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 34.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "sigma_v_eff_kPa",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 21.0,
+      "max": 173.5,
+      "medyan": 89.0
+    }
+  ],
+  "siniflar": {
+    "0": "Sıvılaşma beklenmiyor",
+    "1": "Sıvılaşma riski var"
+  },
+  "cv": {
+    "accuracy": 0.8903225806451613,
+    "recall_pozitif": 0.8974358974358975,
+    "precision_pozitif": 0.8267716535433071
+  },
+  "taban": {
+    "accuracy": 0.6225806451612903,
+    "recall_pozitif": 0.0,
+    "precision_pozitif": 0.0
+  },
+  "algoritma": "Rastgele Orman",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder(handle_unknown='ignore') + StandardScaler",
+    "cv": "GroupKFold(5) (sondaj_no gruplu)",
+    "n_estimators": 250,
+    "max_depth": 10,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": "balanced"
+  },
+  "n_egitim": 310,
+  "sinirlar": [
+    "Model yalnızca eğitim verisindeki PGA_g, derinlik_m, yeraltı suyu seviyesi (gwt_m), N1_60, ince dane yüzdesi ve efektif düşey gerilme aralıklarıyla öğrenilmiştir; bu aralıkların dışındaki yüksek deprem ivmeleri, farklı zemin profilleri veya sahaya özgü yerel tabakalanmalarda sıvılaşma tahmini yanılabilir.",
+    "Sıvılaşma davranışı sahadaki tabaka sürekliliği, boşluk suyu basıncı gelişimi ve sondaj/deney belirsizliklerinden etkilenir; gerçek geoteknik etüt ve deprem yönetmeliği esaslı sıvılaşma analizlerinin yerine geçmez."
+  ],
+  "veri_ozeti": "f9b007578097a2c8c667c3388f782eab1b365d8e271e4b90697ea9d17ce1c791",
+  "paket_no": 2023232037,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-11"
+}
